@@ -1,0 +1,18 @@
+node_modules/
+dist/
+release/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+# Capacitor native projects are not generated yet (see CLAUDE.md)
+ios/
+android/
+
+# Personal, machine-local Claude settings
+.claude/settings.local.json
+.claude/handoff/

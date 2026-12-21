@@ -1,0 +1,11 @@
+---
+paths:
+  - "apps/desktop/**"
+  - "apps/web/src/platform/**"
+  - "apps/api/src/modules/ingestion/**"
+  - "apps/api/src/modules/sync/**"
+---
+- Before changing sync, ingestion or offline behaviour, read `docs/architecture/platform-modes.md`.
+- Renderer code goes through the DataSource adapter (Http or Ipc); never call fetch or PGlite directly from pages.
+- /ingestion/* accepts only the desktop credential scope.
+- Local PGlite is a disposable cache: on schema mismatch, wipe and pull from since=0; never migrate it.

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Edit(**/dist/**)",
+      "Write(**/dist/**)",
+      "Edit(**/release/**)",
+      "Write(**/release/**)",
+      "Edit(**/coverage/**)",
+      "Write(**/coverage/**)",
+      "Edit(**/ios/**)",
+      "Write(**/ios/**)",
+      "Edit(**/android/**)",
+      "Write(**/android/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Bash(npx cap add:*)",
+      "Bash(pnpm cap add:*)",
+      "Bash(pnpm exec cap add:*)"
+    ]
+  }
+}
