@@ -1,0 +1,15 @@
+# Packaging config. Run: pnpm --filter @my-slow-fi/desktop package
+appId: dev.myslowfi.desktop
+productName: my-slow-fi
+directories:
+  output: release
+files:
+  - dist/**/*
+  - package.json
+# The renderer is the apps/web build, served from resources/web via the app:// protocol.
+extraResources:
+  - from: ../web/dist
+    to: web
+mac:
+  category: public.app-category.finance
+  target: dmg

@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Dependency lifecycle scripts pnpm may run. Anything not listed fails the install
+# until it's approved here (pnpm approve-builds).
+allowBuilds:
+  # Windows installer helper pulled in by electron-builder; not needed on macOS.
+  electron-winstaller: false

@@ -1,0 +1,36 @@
+# Local datastores for development. Redis is deferred (see CLAUDE.md).
+# Run from the repo root: pnpm db:up  (or: docker compose -f devenv/docker-compose.yml up -d)
+name: my-slow-fi
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: slowfi
+      POSTGRES_PASSWORD: slowfi
+      POSTGRES_DB: slowfi
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U slowfi -d slowfi']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongo:
+    image: mongo:8
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand("ping")']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:
+  mongo-data:
